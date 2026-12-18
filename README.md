@@ -22,7 +22,7 @@ Documentation interactive : http://localhost:8000/docs
 docker build -t plantcare-api .
 docker run -p 8000:8000 plantcare-api
 ```
-Image publiée : `docker.io/<DOCKERHUB_USER>/plantcare-api`
+Image publiée : `docker.io/wardaguesmi/plantcare-api'
 
 ## Stack complète (API + Prometheus + Grafana)
 ```bash
@@ -35,7 +35,7 @@ API : :8000, Prometheus : :9090, Grafana : :3000 (admin / admin, dashboard "Plan
 kind create cluster
 docker build -t plantcare-api:local .
 kind load docker-image plantcare-api:local
-sed 's|DOCKERHUB_USER/plantcare-api:latest|plantcare-api:local|' k8s/deployment.yaml | kubectl apply -f -
+sed 's|image: .*plantcare-api:latest|image: plantcare-api:local|' k8s/deployment.yaml | kubectl apply -f -
 kubectl apply -f k8s/service.yaml
 kubectl get pods,svc
 kubectl port-forward svc/plantcare-api 8000:8000
