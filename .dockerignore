@@ -1,0 +1,7 @@
+.git
+.github
+tests
+k8s
+monitoring
+__pycache__
+*.pyc
